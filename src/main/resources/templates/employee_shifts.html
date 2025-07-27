@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee - My Shifts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 10px;
+            width: 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            z-index: 999;
+            display: none;
+        }
+
+        .profile-dropdown p {
+            margin: 5px 0;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        h2 {
+            margin-top: 1rem;
+            margin-bottom: 30px;
+            color: #343a40;
+        }
+
+        .table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="container py-4">
+
+    <!-- Top bar with Profile button -->
+    <div class="top-bar">
+        <button class="btn btn-outline-success" onclick="toggleProfile()">👤 Profile</button>
+
+        <!-- Employee Profile Dropdown -->
+        <div id="employeeProfile" class="profile-dropdown">
+            <h6 class="text-success">Employee Profile</h6>
+            <hr>
+            <p><strong>Name:</strong> <span th:text="${employee.name}">Employee</span></p>
+            <p><strong>Email:</strong> <span th:text="${employee.email}">employee@example.com</span></p>
+            <p><strong>Role:</strong> <span th:text="${employee.role}">EMPLOYEE</span></p>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-outline-danger btn-sm mt-2">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <h2>My Shifts</h2>
+
+    <!-- Shift Table -->
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="shift : ${shifts}">
+                <td th:text="${shift.id}"></td>
+                <td th:text="${shift.startTime}"></td>
+                <td th:text="${shift.endTime}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Back Button -->
+    <a href="/dashboard" class="btn btn-outline-secondary mb-3">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <script>
+        function toggleProfile() {
+            const profile = document.getElementById("employeeProfile");
+            profile.classList.toggle("show");
+        }
+    </script>
+</body>
+</html>
