@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard | Shift Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-box {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .dashboard-box h2 {
+            color: #0d6efd;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-box p {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-group .btn {
+            font-size: 1rem;
+            padding: 12px;
+        }
+
+        .btn-back {
+            font-size: 0.95rem;
+        }
+
+        .icon {
+            margin-right: 8px;
+        }
+
+        @media (min-width: 576px) {
+            .btn-group {
+                flex-direction: row;
+            }
+
+            .btn-group .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-box">
+        <h2>Welcome to Shift Manager</h2>
+        <p>Choose an option to continue</p>
+
+        <div class="btn-group">
+            <a href="/admin/shifts" class="btn btn-outline-primary">
+                <i class="fa-solid fa-user-shield icon"></i> Admin Panel
+            </a>
+            <a href="/employee/shifts" class="btn btn-outline-success">
+                <i class="fa-solid fa-user icon"></i> Employee Shifts
+            </a>
+        </div>
+
+        
+    </div>
+</body>
+</html>
